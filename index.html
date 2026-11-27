@@ -1,0 +1,478 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#eaf5f1">
+<title>QUALITY CONTROL P3 · QC WAN</title>
+<style>
+:root{--bg:#f4f8f6;--ink:#253b38;--muted:#788b86;--teal:#247f78;--mint:#e1f3ed;--lav:#efedff;--peach:#fff0e5;--line:#e4eeea}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);font-family:system-ui,-apple-system,"Segoe UI",sans-serif;color:var(--ink);padding-bottom:30px}
+header{background:linear-gradient(135deg,#dff7ed 0%,#e9e7ff 58%,#fff0e8 100%);padding:18px 18px 22px;border-radius:0 0 30px 30px;position:relative;overflow:hidden}
+header:before,header:after{content:"";position:absolute;border-radius:50%;pointer-events:none}
+header:before{width:120px;height:120px;background:#ffffff55;right:-28px;top:-45px}
+header:after{width:75px;height:75px;background:#ffffff45;left:-25px;bottom:-38px}
+.hero{display:flex;align-items:center;gap:14px;position:relative;z-index:1;min-height:104px}
+.hero-art{width:104px;height:104px;flex:0 0 104px;display:grid;place-items:center;background:#ffffffa8;border:1px solid #ffffffd9;border-radius:27px;box-shadow:0 8px 22px #5c8a7818}
+.hero-art svg{width:91px;height:91px;display:block}
+.hero-copy{min-width:0}
+.hero-kicker{font-size:9px;letter-spacing:1.8px;font-weight:900;color:#63877c;margin:0 0 7px}
+.hero h1{font-size:clamp(22px,6vw,29px);line-height:1.08;letter-spacing:-.8px;margin:0;color:#294b43}
+.hero-sub{font-size:11px;color:#70877f;margin:7px 0 0;line-height:1.35}
+@media(max-width:360px){.hero{gap:10px}.hero-art{width:84px;height:84px;flex-basis:84px;border-radius:23px}.hero-art svg{width:75px;height:75px}.hero h1{font-size:21px}}
+.wrap{max-width:680px;margin:auto;padding:0 15px}.top{display:flex;justify-content:space-between;align-items:center}.brand{font-size:11px;letter-spacing:1.6px;font-weight:900;color:var(--teal)}.admin-open{border:0;background:#ffffffb8;border-radius:30px;padding:9px 12px;color:#55716b;font-weight:800;font-size:12px}
+h1{font-size:27px;line-height:1.12;letter-spacing:-.8px;margin:19px 0 5px}.sub{font-size:13px;color:#687d77;margin:0}
+.panel{background:#fff;border:1px solid var(--line);border-radius:21px;padding:17px;margin-top:16px;box-shadow:0 7px 20px #31554a0b}
+.label{display:block;font-size:10px;letter-spacing:1px;font-weight:900;color:#82928d;margin:0 0 8px}
+select,input{width:100%;border:1px solid #dce9e4;background:#fbfdfc;border-radius:13px;padding:13px 12px;font-size:14px;color:var(--ink);outline:none}
+select:focus,input:focus{border-color:#6db6a7}
+.select-row{display:grid;grid-template-columns:1fr;gap:13px}.hint{font-size:11px;color:var(--muted);margin:10px 2px 0}
+.result-head{display:flex;justify-content:space-between;align-items:center;gap:10px}.tag{font-size:10px;font-weight:900;letter-spacing:.7px;padding:6px 9px;border-radius:30px;background:var(--mint);color:#26756c}.tag.RECTANGULAR{background:var(--lav);color:#6557a9}.tag.PAIL{background:var(--peach);color:#a65e36}
+.product{font-size:18px;font-weight:850;line-height:1.3;margin:10px 0 3px;overflow-wrap:anywhere}.caption{font-size:11px;color:var(--muted)}
+.spec-grid{display:grid;grid-template-columns:1fr 1fr;gap:9px;margin-top:16px}.spec{background:#f6f9f8;border-radius:13px;padding:12px;min-width:0}.spec label{font-size:9px;letter-spacing:.7px;font-weight:900;color:#87958f;display:block}.spec b{font-size:14px;display:block;margin-top:5px;overflow-wrap:anywhere}
+.copy{margin-top:14px;width:100%;border:0;border-radius:13px;padding:13px;background:#e6f4ef;color:#24766e;font-size:13px;font-weight:900}
+.empty{text-align:center;color:var(--muted);padding:28px 10px}.empty span{font-size:30px}
+.foot{text-align:center;font-size:10px;color:#9aa8a3;padding:20px}
+.overlay{position:fixed;inset:0;background:#132c28b8;display:none;align-items:flex-end;justify-content:center;z-index:10;padding:10px}.overlay.show{display:flex}.modal{background:#fff;width:100%;max-width:560px;max-height:91vh;overflow:auto;border-radius:24px;padding:19px}.modal-top{display:flex;justify-content:space-between;align-items:center}.modal h2{font-size:19px;margin:3px 0 15px}.close{border:0;border-radius:50%;width:34px;height:34px;background:#f0f4f2;color:#536862;font-size:19px}
+.field{margin:12px 0}.field input[type=file]{padding:10px;font-size:12px}.primary,.secondary,.danger{border:0;border-radius:12px;padding:12px 14px;font-weight:850;font-size:13px}.primary{background:var(--teal);color:white;width:100%}.secondary{background:#edf4f1;color:#42635b}.danger{background:#fff0ed;color:#a64d3e}.note{font-size:11px;color:var(--muted);line-height:1.5;background:#f5f8f7;padding:11px;border-radius:12px}.status{font-size:12px;margin-top:10px;color:#26766b;line-height:1.5}
+.admin-actions{display:flex;gap:8px;flex-wrap:wrap;margin-top:12px}
+@media(min-width:560px){.overlay{align-items:center}.spec-grid{grid-template-columns:repeat(4,1fr)}}
+
+/* Cute calculator tab */
+.tabs{display:grid;grid-template-columns:1fr 1fr;gap:9px;margin:16px 0 4px}
+.tab-btn{border:1px solid #e2ebe7;background:#fff;color:#71827c;border-radius:15px;padding:12px 8px;font-size:12px;font-weight:900;box-shadow:0 4px 12px #31554a0a}
+.tab-btn.active{background:linear-gradient(135deg,#dff5ec,#efedff);border-color:#b8ddd0;color:#276f66}
+.tab-btn span{display:block;font-size:19px;margin-bottom:3px}
+.tab-content[hidden]{display:none!important}
+#calcPanel{background:#fff;border:1px solid #e4eeea;border-radius:22px;padding:12px;margin-top:13px;box-shadow:0 7px 20px #31554a0b;color:#293d39}
+#calcPanel .calc-head{display:flex;align-items:center;gap:10px;margin:2px 2px 12px}
+#calcPanel .calc-mark{width:42px;height:42px;border-radius:14px;background:linear-gradient(135deg,#d9f5e9,#e9e4ff);display:grid;place-items:center;font-size:23px}
+#calcPanel h2{font-size:17px;margin:0 0 3px}#calcPanel .calc-sub{font-size:10px;color:#82918b;margin:0}
+#calcPanel .calc-reset{margin-left:auto;border:0;border-radius:12px;background:#fff0ed;color:#a65c53;padding:9px 11px;font-size:17px}
+#calcPanel .calc-single{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-bottom:9px}
+#calcPanel .calc-singlebox{background:#f7faf8;border:1px solid #e2ece7;border-radius:12px;padding:9px}
+#calcPanel .calc-singlebox label{display:flex;justify-content:space-between;font-size:10px;font-weight:900;margin-bottom:6px}
+#calcPanel .calc-singlebox small{font-size:8px;color:#91a09a;font-weight:500}
+#calcPanel input{width:100%;min-width:0;border:1px solid #d9e6e0;border-radius:8px;background:#fff;text-align:center;padding:8px 5px;font-size:12px;font-weight:800;color:#29443e;outline:none}
+#calcPanel input:focus{border-color:#70b9a6;box-shadow:0 0 0 2px #70b9a622}
+#calcPanel .calc-values{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-bottom:10px}
+#calcPanel .calc-value{border:1px solid #f0d978;border-radius:11px;overflow:hidden;background:#fff5bf;display:grid;grid-template-columns:58px 1fr;align-items:center}
+#calcPanel .calc-value span{font-size:9px;font-weight:900;padding-left:8px;color:#82702b}
+#calcPanel .calc-value b{height:34px;border-left:1px solid #f0df91;display:grid;place-items:center;font-size:12px;color:#66551c}
+#calcPanel .calc-table-wrap{overflow-x:auto;border-radius:11px}
+#calcPanel table{width:100%;min-width:280px;table-layout:fixed;border-collapse:separate;border-spacing:0;border:1.5px solid #64736e;border-radius:10px;overflow:hidden}
+#calcPanel th,#calcPanel td{height:37px;border-right:1px solid #d5dfda;border-bottom:1px solid #d5dfda;padding:3px;text-align:center;font-size:9px}
+#calcPanel thead th{height:31px;background:#647d75;color:white;font-size:10px}
+#calcPanel thead th:first-child{width:29%}#calcPanel th:last-child,#calcPanel td:last-child{border-right:0}#calcPanel tbody tr:last-child th,#calcPanel tbody tr:last-child td{border-bottom:0}
+#calcPanel tbody th{text-align:left;padding-left:7px;background:#f7faf8;font-size:8px;font-weight:900}
+#calcPanel input.calc-cell{height:29px;padding:3px 1px;border-radius:6px;font-size:10px}
+#calcPanel .calc-result td{font-weight:900;background:#fff}
+#calcPanel .calc-int th,#calcPanel .calc-int td{background:#d9f3e9!important;color:#276f62}
+#calcPanel .calc-foot{text-align:center;color:#9aa8a2;font-size:9px;padding:10px 0 1px}
+
+
+/* Extra cute panels and tap animation */
+.app-tabs{grid-template-columns:repeat(2,minmax(0,1fr));gap:9px}
+.tab-btn{min-height:72px;transition:transform .18s ease,box-shadow .18s ease,background .2s ease;position:relative;overflow:hidden;touch-action:manipulation}
+.tab-btn:active{transform:translateY(3px) scale(.96);box-shadow:0 2px 5px #31554a18}
+.tab-btn.active{box-shadow:0 6px 15px #80b9a51f}
+.tab-btn.active:after{content:"";position:absolute;inset:auto 25% 5px;height:3px;border-radius:5px;background:#83cbb1;animation:tabGlow .35s ease}
+@keyframes tabGlow{from{transform:scaleX(.1);opacity:.2}to{transform:scaleX(1);opacity:1}}
+.tab-btn span{transition:transform .25s ease}
+.tab-btn:active span{transform:scale(1.25) rotate(-8deg)}
+.home-mini{border:0;border-radius:11px;background:#eaf5f0;color:#477b6d;padding:8px 10px;font-size:10px;font-weight:900;white-space:nowrap;transition:transform .15s ease}
+.home-mini:active,.formula-calculate:active{transform:scale(.95)}
+.cute-panel{margin-top:13px;background:linear-gradient(160deg,#fff 0%,#fcfffd 100%);border:1px solid #e3eee9;border-radius:22px;padding:15px;box-shadow:0 8px 22px #31554a0b}
+.section-head{display:flex;align-items:center;gap:10px;margin:1px 0 17px}
+.section-icon{width:44px;height:44px;display:grid;place-items:center;border-radius:15px;font-size:23px;flex:0 0 auto}
+.powder-icon{background:linear-gradient(135deg,#ffeaf1,#f1eaff)}
+.formula-icon{background:linear-gradient(135deg,#e2f5eb,#e9e6ff)}
+.section-title{min-width:0;flex:1}
+.section-title h2{font-size:16px;line-height:1.2;margin:0;color:#2f5148}
+.section-title p{font-size:10px;color:#8b9c95;margin:4px 0 0}
+.search-label{display:block;font-size:10px;font-weight:900;color:#81938b;margin:0 0 7px}
+.cute-input{width:100%;border:1px solid #dfece6;background:#fbfefc;border-radius:13px;padding:12px;font:inherit;font-size:13px;color:#304a42;outline:none;transition:border-color .2s,box-shadow .2s}
+.cute-input:focus{border-color:#83cbb1;box-shadow:0 0 0 3px #83cbb122}
+.powder-count{font-size:10px;color:#91a099;margin:12px 2px 8px}
+.powder-list{display:grid;gap:8px}
+.powder-row{display:flex;align-items:center;justify-content:space-between;gap:10px;padding:12px;border:1px solid #e8efeb;border-radius:14px;background:linear-gradient(110deg,#f7fcf9,#fff8fb);transition:transform .16s ease,border-color .16s ease,background .16s ease;animation:rowIn .28s ease both}
+.powder-row:active{transform:scale(.985);border-color:#a8d8c8}
+.powder-row[hidden]{display:none}
+@keyframes rowIn{from{opacity:0;transform:translateY(5px)}to{opacity:1;transform:translateY(0)}}
+.powder-product{font-size:12px;font-weight:900;color:#426258}
+.powder-weight{font-size:13px;font-weight:900;color:#8a6290;background:#f3eafa;padding:7px 10px;border-radius:10px;white-space:nowrap}
+.powder-weight small{font-size:9px;font-weight:700;color:#9d84a2}
+.powder-empty{text-align:center;padding:15px;color:#9b8aa0;font-size:12px}
+.powder-note{font-size:10px;line-height:1.5;color:#8c9c95;background:#f6faf8;border-radius:12px;padding:10px;margin:13px 0 0}
+.small-credit{text-align:center;font-size:9px;color:#a2afa9;padding:14px 0 4px}
+.formula-inputs{display:grid;gap:11px}
+.formula-inputs label{font-size:10px;font-weight:900;letter-spacing:.2px;color:#82938c}
+.formula-inputs input{display:block;margin-top:6px}
+.formula-calculate{width:100%;border:0;border-radius:14px;padding:13px;margin-top:13px;background:linear-gradient(110deg,#d9f3e8,#eae5ff);color:#47766a;font-size:13px;font-weight:900;box-shadow:0 5px 12px #729e8c20;transition:transform .15s ease}
+.formula-results{display:grid;gap:8px;margin-top:15px}
+.formula-result{display:flex;justify-content:space-between;align-items:center;gap:10px;padding:12px;border-radius:13px;background:#f7faf8;border:1px solid #e8efeb}
+.formula-result span{font-size:10px;font-weight:800;color:#74877f}
+.formula-result b{font-size:14px;color:#4f7f72;font-variant-numeric:tabular-nums}
+.formula-result:nth-child(2n) b{color:#8b6d9b}
+@media(min-width:560px){.app-tabs{grid-template-columns:repeat(4,minmax(0,1fr))}.tab-btn{min-height:78px}.formula-inputs{grid-template-columns:repeat(3,1fr)}}
+
+
+/* Homepage interaction polish */
+.hero-art{animation:mascotFloat 3.2s ease-in-out infinite;transform-origin:center}
+@keyframes mascotFloat{0%,100%{transform:translateY(0) rotate(-1deg)}50%{transform:translateY(-5px) rotate(1deg)}}
+header .hero-kicker{animation:softFade 2.8s ease-in-out infinite}
+@keyframes softFade{0%,100%{opacity:.72}50%{opacity:1}}
+.panel,.cute-panel,#calcPanel{transition:transform .22s ease,box-shadow .22s ease}
+.panel:active,.cute-panel:active,#calcPanel:active{transform:scale(.995)}
+.tab-btn{isolation:isolate}
+.tab-btn .tap-spark{position:absolute;z-index:2;pointer-events:none;font-size:12px;animation:sparkPop .65s ease-out forwards}
+@keyframes sparkPop{0%{opacity:0;transform:translate(-50%,-35%) scale(.3) rotate(-20deg)}25%{opacity:1}100%{opacity:0;transform:translate(var(--sx),var(--sy)) scale(1.3) rotate(35deg)}}
+.panel-enter{animation:panelEnter .38s cubic-bezier(.2,.8,.2,1) both}
+@keyframes panelEnter{0%{opacity:.45;transform:translateY(10px) scale(.985)}70%{transform:translateY(-2px) scale(1.005)}100%{opacity:1;transform:translateY(0) scale(1)}}
+#result.spec-pop{animation:panelEnter .35s ease both}
+select,input,button{ -webkit-tap-highlight-color:transparent}
+.admin-open:active,.copy:active,.primary:active,.secondary:active,.danger:active{transform:scale(.96);transition:transform .12s ease}
+
+
+/* Pail reference image shown above every selected PAIL specification */
+.pail-reference{margin:14px 0 16px;padding:8px;background:#fff;border:1px solid #777;border-radius:4px}
+.pail-reference .pail-reference-title{font-size:11px;font-weight:900;color:#a34f77;margin:0 0 8px}
+.pail-reference img{display:block;width:100%;height:auto;max-height:460px;object-fit:contain;border-radius:0;background:#fff;border:1px solid #333;box-shadow:none}
+
+</style>
+</head>
+<body>
+<header><div class="wrap">
+ <div class="top"><div class="brand">✿ QC SPEC POCKET</div><button class="admin-open" id="adminOpen">⚙ Admin</button></div>
+ <div class="hero">
+  <div class="hero-art" aria-label="Cute quality control mascot">
+   <svg viewBox="0 0 120 120" role="img" aria-label="Cute bear wearing a safety helmet and holding a checklist">
+    <path d="M19 96c7-10 20-15 41-15s34 5 41 15v9H19z" fill="#b9e8d8"/>
+    <rect x="76" y="61" width="29" height="37" rx="6" fill="#fff" stroke="#8fc8b5" stroke-width="2"/>
+    <path d="M83 72l3 3 5-6M83 84l3 3 5-6" fill="none" stroke="#69ad98" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>
+    <path d="M93 72h7M93 84h7" stroke="#c4d8d0" stroke-width="2" stroke-linecap="round"/>
+    <circle cx="42" cy="40" r="14" fill="#c98e68"/><circle cx="79" cy="40" r="14" fill="#c98e68"/>
+    <circle cx="60" cy="55" r="35" fill="#e8b58e" stroke="#b87955" stroke-width="2"/>
+    <path d="M29 39c4-18 18-27 31-27s27 9 31 27c-10-6-21-9-31-9s-21 3-31 9" fill="#7cc5ad" stroke="#5ca88e" stroke-width="2"/>
+    <path d="M31 37h58c-1-8-7-14-15-17H46c-8 3-14 9-15 17" fill="#a7dfc9" stroke="#5ca88e" stroke-width="2"/>
+    <rect x="25" y="35" width="70" height="8" rx="4" fill="#69b99d"/>
+    <circle cx="47" cy="57" r="3" fill="#493b37"/><circle cx="73" cy="57" r="3" fill="#493b37"/>
+    <ellipse cx="60" cy="68" rx="9" ry="6" fill="#f8dfd0"/><path d="M57 67q3 4 6 0" fill="none" stroke="#8d5a4d" stroke-width="1.8" stroke-linecap="round"/>
+    <path d="M37 77q-7 3-9 10M83 77q7 3 9 10" fill="none" stroke="#b87955" stroke-width="5" stroke-linecap="round"/>
+    <path d="M54 89h12" stroke="#5ca88e" stroke-width="4" stroke-linecap="round"/>
+    <path d="M16 26l3-5 3 5 5 2-5 2-3 5-3-5-5-2z" fill="#ffd36e"/>
+    <path d="M101 48l2-4 2 4 4 2-4 2-2 4-2-4-4-2z" fill="#f5b8c9"/>
+   </svg>
+  </div>
+  <div class="hero-copy">
+   <p class="hero-kicker">♡ YOUR QC HELPER ♡</p>
+   <h1>QUALITY<br>CONTROL P3</h1>
+   <p class="hero-sub">QC Tools · Powder Weight · Seam Formula ✨</p>
+  </div>
+ </div>
+</div></header>
+<main class="wrap">
+ <nav class="tabs app-tabs" aria-label="App panels">
+  <button class="tab-btn active" id="tabSpec" type="button" onclick="switchPanel('spec')"><span>🧸</span>Spec Finder</button>
+  <button class="tab-btn" id="tabCalc" type="button" onclick="switchPanel('calc')"><span>🧁</span>L2/L4 DoubleSeam</button>
+  <button class="tab-btn" id="tabPowder" type="button" onclick="switchPanel('powder')"><span>🌸</span>Powder Weight</button>
+  <button class="tab-btn" id="tabFormula" type="button" onclick="switchPanel('formula')"><span>🧮</span>Seam Formula</button>
+ </nav>
+ <div id="specPanel" class="tab-content">
+ <section class="panel">
+  <div class="select-row">
+   <div><label class="label" for="category">1 · SELECT CATEGORY</label>
+    <select id="category"><option value="ALL">All categories</option><option value="ROUND">Round</option><option value="RECTANGULAR">Rectangular</option><option value="PAIL">Pail</option></select>
+   </div>
+   <div><label class="label" for="size">2 · SELECT SIZE / PRODUCT</label>
+    <select id="size"><option value="">Choose a category first</option></select>
+   </div>
+  </div>
+  <p class="hint" id="sizeHint">Select a category to view available sizes.</p>
+ </section>
+ <section class="panel" id="result"><div class="empty"><span>🧁</span><p>Select a size to show its specifications.</p></div></section>
+ <div class="foot">✦ create by <strong>QC WAN</strong> ✦</div>
+ </div>
+ <section id="calcPanel" class="tab-content" hidden>
+  <div class="calc-head"><div class="calc-mark">🧁</div><div><h2>L2/L4 DoubleSeam</h2><p class="calc-sub">Seam measurement · P1 / P2 / P3</p></div><button class="home-mini" type="button" onclick="switchPanel('spec')" title="Home">⌂ Home</button><button class="calc-reset" type="button" onclick="resetCalc()" title="Reset calculator">↻</button></div>
+  <div class="calc-single">
+   <div class="calc-singlebox"><label for="calcBody">Body <small>one value</small></label><input id="calcBody" type="number" value="0.25" step="any" inputmode="decimal" placeholder="Body"></div>
+   <div class="calc-singlebox"><label for="calcEnd">End <small>one value</small></label><input id="calcEnd" type="number" value="0.25" step="any" inputmode="decimal" placeholder="End"></div>
+  </div>
+  <div class="calc-values"><div class="calc-value"><span>Value I</span><b id="calcValueI">—</b></div><div class="calc-value"><span>Value O</span><b id="calcValueO">—</b></div></div>
+  <div class="calc-table-wrap"><table>
+   <thead><tr><th>MEASUREMENT</th><th>P1</th><th>P2</th><th>P3</th></tr></thead>
+   <tbody>
+    <tr><th>SEAM LENGTH</th><td><input class="calc-cell" id="calcBL0" type="number" step="any" inputmode="decimal"></td><td><input class="calc-cell" id="calcBL1" type="number" step="any" inputmode="decimal"></td><td><input class="calc-cell" id="calcBL2" type="number" step="any" inputmode="decimal"></td></tr>
+    <tr><th>BODY HOOK</th><td><input class="calc-cell" id="calcBH0" type="number" step="any" inputmode="decimal"></td><td><input class="calc-cell" id="calcBH1" type="number" step="any" inputmode="decimal"></td><td><input class="calc-cell" id="calcBH2" type="number" step="any" inputmode="decimal"></td></tr>
+    <tr><th>COVER HOOK</th><td><input class="calc-cell" id="calcCH0" type="number" step="any" inputmode="decimal"></td><td><input class="calc-cell" id="calcCH1" type="number" step="any" inputmode="decimal"></td><td><input class="calc-cell" id="calcCH2" type="number" step="any" inputmode="decimal"></td></tr>
+    <tr class="calc-result calc-int"><th>INTERNAL LENGTH</th><td id="calcInt0">—</td><td id="calcInt1">—</td><td id="calcInt2">—</td></tr>
+    <tr class="calc-result"><th>OVERLAP</th><td id="calcOv0">—</td><td id="calcOv1">—</td><td id="calcOv2">—</td></tr>
+    <tr class="calc-result"><th>% OVERLAP</th><td id="calcPct0">—</td><td id="calcPct1">—</td><td id="calcPct2">—</td></tr>
+   </tbody>
+  </table></div>
+  <div class="calc-foot">🌷 QC measurement tool · DoubleSeam</div>
+ </section>
+
+ <section id="powderPanel" class="tab-content" hidden>
+  <div class="cute-panel">
+   <div class="section-head">
+    <div class="section-icon powder-icon">🌸</div>
+    <div class="section-title"><h2>Product Powder Weights</h2><p>Find the powder weight by product size ♡</p></div>
+    <button class="home-mini" type="button" onclick="switchPanel('spec')">⌂ Home</button>
+   </div>
+   <label class="search-label" for="powderSearch">🔎 Search product size</label>
+   <input id="powderSearch" class="cute-input" type="search" placeholder="Type e.g. 603 X 408">
+   <div class="powder-count" id="powderCount">10 product sizes</div>
+   <div class="powder-list" id="powderList">
+    <div class="powder-row" data-product="603 X 408"><span class="powder-product">603 X 408</span><span class="powder-weight">130 – 200 <small>mg</small></span></div>
+    <div class="powder-row" data-product="603 X 600"><span class="powder-product">603 X 600</span><span class="powder-weight">180 – 250 <small>mg</small></span></div>
+    <div class="powder-row" data-product="603 X 605"><span class="powder-product">603 X 605</span><span class="powder-weight">200 – 270 <small>mg</small></span></div>
+    <div class="powder-row" data-product="603 X 703"><span class="powder-product">603 X 703</span><span class="powder-weight">210 – 280 <small>mg</small></span></div>
+    <div class="powder-row" data-product="3KG PLANTA"><span class="powder-product">3KG PLANTA</span><span class="powder-weight">250 – 320 <small>mg</small></span></div>
+    <div class="powder-row" data-product="603 X 904"><span class="powder-product">603 X 904</span><span class="powder-weight">343 – 414 <small>mg</small></span></div>
+    <div class="powder-row" data-product="603 X 700"><span class="powder-product">603 X 700</span><span class="powder-weight">220 – 290 <small>mg</small></span></div>
+    <div class="powder-row" data-product="603 X 508"><span class="powder-product">603 X 508</span><span class="powder-weight">180 – 250 <small>mg</small></span></div>
+    <div class="powder-row" data-product="603 X 609"><span class="powder-product">603 X 609</span><span class="powder-weight">200 – 270 <small>mg</small></span></div>
+    <div class="powder-row" data-product="603 X 510H"><span class="powder-product">603 X 510H</span><span class="powder-weight">190 – 260 <small>mg</small></span></div>
+   </div>
+   <p class="powder-empty" id="powderEmpty" hidden>🌷 No matching product found.</p>
+   <p class="powder-note">💡 Powder weight reference · Please follow the latest approved QC specification.</p>
+  </div>
+  <div class="small-credit">✦ create by <strong>QC WAN</strong> ✦</div>
+ </section>
+
+ <section id="formulaPanel" class="tab-content" hidden>
+  <div class="cute-panel formula-panel">
+   <div class="section-head">
+    <div class="section-icon formula-icon">🧮</div>
+    <div class="section-title"><h2>Seam Formula</h2><p>Enter thickness values · results update automatically ✨</p></div>
+    <button class="home-mini" type="button" onclick="switchPanel('spec')">⌂ Home</button>
+   </div>
+   <div class="formula-inputs">
+    <label>Thickness BODY
+     <input id="fBody" class="cute-input" type="number" step="any" inputmode="decimal" placeholder="Enter body thickness">
+    </label>
+    <label>Thickness END
+     <input id="fEnd" class="cute-input" type="number" step="any" inputmode="decimal" placeholder="Enter end thickness">
+    </label>
+    <label>Thickness RCD
+     <input id="fRcd" class="cute-input" type="number" step="any" inputmode="decimal" placeholder="Enter RCD thickness">
+    </label>
+   </div>
+   <button class="formula-calculate" id="formulaReset" type="button">↻ Clear values</button>
+   <div class="formula-results" id="formulaResults">
+    <div class="formula-result"><span>1 · Seam Thickness</span><b id="fSeam">—</b></div>
+    <div class="formula-result"><span>2 · Ada RCD</span><b id="fRcdResult">—</b></div>
+    <div class="formula-result"><span>3 · S.Thickness No Lining</span><b id="fNoLining">—</b></div>
+    <div class="formula-result"><span>4 · Kiraan UTK IntLength</span><b id="fIntLength">—</b></div>
+    <div class="formula-result"><span>5 · Kiraan Overlap</span><b id="fOverlap">—</b></div>
+   </div>
+   <p class="powder-note">🌷 Seam thickness helper · Values shown to 3 decimal places.</p>
+  </div>
+  <div class="small-credit">✦ create by <strong>QC WAN</strong> ✦</div>
+ </section>
+</main>
+
+<div class="overlay" id="loginOverlay">
+ <div class="modal">
+  <div class="modal-top"><div class="brand">ADMIN ACCESS</div><button class="close" data-close="loginOverlay">×</button></div>
+  <h2>Welcome back, Admin ♡</h2>
+  <div class="field"><label class="label" for="password">ADMIN PASSWORD</label><input id="password" type="password" inputmode="numeric" placeholder="Enter password"></div>
+  <button class="primary" id="loginBtn">Unlock admin panel</button><div class="status" id="loginStatus"></div>
+ </div>
+</div>
+<div class="overlay" id="adminOverlay">
+ <div class="modal">
+  <div class="modal-top"><div class="brand">✿ QC SPEC MANAGER</div><button class="close" data-close="adminOverlay">×</button></div>
+  <h2>Admin panel</h2>
+  <div class="note"><b>Upload updated Excel file</b><br>Choose an .xlsx or .xls file. The first worksheet must contain these column headers: CATEGORY, SIZE, HEIGHT, COUNTERSINK, THICKNESS, LENGTH, BH, CH, FLANGE, BEADING. Imported records replace the current specification list on this device.</div>
+  <div class="field"><label class="label" for="excelFile">EXCEL FILE</label><input id="excelFile" type="file" accept=".xlsx,.xls"></div>
+  <button class="primary" id="uploadBtn">Upload & update specifications</button>
+  <div class="status" id="uploadStatus"></div>
+  <div class="admin-actions"><button class="secondary" id="exportBtn">Export current data (JSON)</button><button class="danger" id="resetBtn">Reset original data</button></div>
+  <p class="hint">Current data: <b id="recordCount"></b> records. Updates are saved in this browser on this device.</p>
+  <p class="note">Note: Excel import uses the SheetJS library and needs an internet connection when importing. Viewing saved specifications works offline.</p>
+ </div>
+</div>
+<script src="https://cdn.jsdelivr.net/npm/xlsx@0.18.5/dist/xlsx.full.min.js"></script>
+<script>
+const original=[{"CATEGORY": "ROUND", "SIZE": "603 X 408", "HEIGHT": "113.70 ± 0.20", "COUNTERSINK": "3.45 ±  0.15", "THICKNESS": "1.44 ±  0.05 (LAMINATION) | 1.38 ±  0.05 (0.25)", "LENGTH": "3.40 ±  0.15", "BH": "2.30 ± 0.15", "CH": "2.10 ± 0.20", "FLANGE": "114.80 ± 0.20", "BEADING": "114.00 ± 0.15"}, {"CATEGORY": "ROUND", "SIZE": "603 X 408 QBB | PROMAC", "HEIGHT": "113.70 ± 0.20(QBB) | 114.40 ± 0.20(PROMAC)", "COUNTERSINK": "3.45 ± 0.15", "THICKNESS": "1.38 ± 0.05", "LENGTH": "3.40 ± 0.15", "BH": "2.30 ± 0.15", "CH": "2.10 ± 0.20", "FLANGE": "114.1 ± 0.20(QBB) | 114.80 ± 0.20(PROMAC)", "BEADING": "-"}, {"CATEGORY": "ROUND", "SIZE": "603 X 508", "HEIGHT": "140.00 ± 0.20", "COUNTERSINK": "3.45 ± 0.15", "THICKNESS": "1.38 ± 0.05", "LENGTH": "3.40 ± 0.15", "BH": "2.30 ± 0.15", "CH": "2.10 ± 0.20", "FLANGE": "141.1 ± 0.20", "BEADING": "140.50 ± 0.15"}, {"CATEGORY": "ROUND", "SIZE": "603 X 510H", "HEIGHT": "142.00 ± 0.20", "COUNTERSINK": "3.45 ± 0.15", "THICKNESS": "1.38 ± 0.05", "LENGTH": "3.40 ± 0.15", "BH": "2.30 ± 0.15", "CH": "2.10 ± 0.20", "FLANGE": "142.40 ± 0.20", "BEADING": "-"}, {"CATEGORY": "ROUND", "SIZE": "603 X 600", "HEIGHT": "152.00 ± 0.20", "COUNTERSINK": "3.45 ± 0.15", "THICKNESS": "1.38 ± 0.05(0.25) | 1.28 ± 0.05(0.22)", "LENGTH": "3.40 ± 0.15", "BH": "2.30 ± 0.15", "CH": "2.10 ± 0.20", "FLANGE": "152.40 ± 0.20", "BEADING": "-"}, {"CATEGORY": "ROUND", "SIZE": "603 X 166MMH | 2.5L WHITECOATING", "HEIGHT": "166.10 ± 0.20(B) | 166.00 ± 0.50(T)", "COUNTERSINK": "3.45 ± 0.20(B) | 3.35 ± 0.35(T)", "THICKNESS": "1.31 ± 0.05(B) | 1.31 ± 0.10(T)", "LENGTH": "3.40 ± 0.20(B) | 3.15 ± 0.25(T)", "BH": "2.3 ± 0.20(B) | 2.10 ± 0.30(T)", "CH": "2.10 ± 0.20(B) | 2.10 ± 0.30(T)", "FLANGE": "166.30 ± 0.20", "BEADING": "-"}, {"CATEGORY": "ROUND", "SIZE": "603 X 158MMH | 2.5L PPG", "HEIGHT": "158.10 ± 0.20(B) | 158.00 ± 0.50(T)", "COUNTERSINK": "3.45 ± 0.20(B) | 3.35 ± 0.35(T)", "THICKNESS": "1.31 ± 0.05(B) | 1.31 ± 0.10(T)", "LENGTH": "3.40 ± 0.20(B) | 3.15 ± 0.25(T)", "BH": "2.3 ± 0.20(B) | 2.10 ± 0.30(T)", "CH": "2.10 ± 0.20(B) | 2.10 ± 0.30(T)", "FLANGE": "158.30 ± 0.20", "BEADING": "-"}, {"CATEGORY": "ROUND", "SIZE": "603 X 190MMH | 3L JOTUN", "HEIGHT": "190.10 ± 0.20(B) | 190.00 ± 0.50(T)", "COUNTERSINK": "3.45 ± 0.20(B) | 3.35 ± 0.35(T)", "THICKNESS": "1.31 ± 0.05(B) | 1.31 ± 0.10(T)", "LENGTH": "3.40 ± 0.20(B) | 3.15 ± 0.25(T)", "BH": "2.3 ± 0.20(B) | 2.10 ± 0.30(T)", "CH": "2.10 ± 0.20(B) | 2.10 ± 0.30(T)", "FLANGE": "190.30 ± 0.20", "BEADING": "-"}, {"CATEGORY": "ROUND", "SIZE": "603 X 202MMH | 3L HEMPEL", "HEIGHT": "202.10 ± 0.20(B) | 202.00 ± 0.50(T)", "COUNTERSINK": "3.45 ± 0.20(B) | 3.35 ± 0.35(T)", "THICKNESS": "1.31 ± 0.05(B) | 1.31 ± 0.10(T)", "LENGTH": "3.40 ± 0.20(B) | 3.15 ± 0.25(T)", "BH": "2.3 ± 0.20(B) | 2.10 ± 0.30(T)", "CH": "2.10 ± 0.20(B) | 2.10 ± 0.30(T)", "FLANGE": "202.30 ± 0.20", "BEADING": "-"}, {"CATEGORY": "ROUND", "SIZE": "603 X 605 PLANTA", "HEIGHT": "160.30 ± 0.20", "COUNTERSINK": "3.45 ± 0.15", "THICKNESS": "1.38 ± 0.05", "LENGTH": "2.30 ± 0.15", "BH": "2.10 ± 0.20", "CH": "160.00 ± 0.20", "FLANGE": "-", "BEADING": "-"}, {"CATEGORY": "ROUND", "SIZE": "603 X 609 DAISY", "HEIGHT": "167.00 ± 0.20", "COUNTERSINK": "3.45 ± 0.15", "THICKNESS": "1.38 ± 0.05", "LENGTH": "3.40 ± 0.15", "BH": "2.30 ± 0.15", "CH": "2.10 ± 0.20", "FLANGE": "167.40 ± 0.20", "BEADING": "-"}, {"CATEGORY": "ROUND", "SIZE": "603 X 700 KERRY", "HEIGHT": "176.50 ± 0.20", "COUNTERSINK": "3.30 ± 0.20", "THICKNESS": "1.38 ± 0.05", "LENGTH": "3.30 ± 0.20", "BH": "2.30 ± 0.20", "CH": "2.10 ± 0.20", "FLANGE": "176.90 ± 0.20", "BEADING": "-"}, {"CATEGORY": "ROUND", "SIZE": "603 X 703 PLANTA", "HEIGHT": "181.50 ± 0.20", "COUNTERSINK": "3.45 ± 0.15", "THICKNESS": "1.38 ± 0.05", "LENGTH": "3.40 ± 0.15", "BH": "2.30 ± 0.15", "CH": "2.10 ± 0.20", "FLANGE": "181.90 ± 0.20", "BEADING": "-"}, {"CATEGORY": "ROUND", "SIZE": "603 X 700 MAGGI", "HEIGHT": "176.50 ± 0.20", "COUNTERSINK": "3.45 ± 0.15", "THICKNESS": "1.38 ± 0.05", "LENGTH": "3.40 ± 0.15", "BH": "2.30 ± 0.15", "CH": "2.10 ± 0.20", "FLANGE": "178.10 ± 0.20", "BEADING": "177.00 ± 0.15"}, {"CATEGORY": "ROUND", "SIZE": "603 X 605", "HEIGHT": "160.60 ± 0.20", "COUNTERSINK": "3.45 ± 0.15", "THICKNESS": "1.38 ± 0.05", "LENGTH": "3.40 ± 0.15", "BH": "2.30 ± 0.15", "CH": "2.10 ± 0.20", "FLANGE": "161.00 ± 0.20", "BEADING": "-"}, {"CATEGORY": "ROUND", "SIZE": "603 X 700 KIMBALL", "HEIGHT": "177.50 ± 0.20", "COUNTERSINK": "3.30 ± 0.20", "THICKNESS": "1.42 ± 0.05", "LENGTH": "3.30 ± 0.20", "BH": "2.30 ± 0.20", "CH": "2.30 ± 0.20", "FLANGE": "178.10 ± 0.20", "BEADING": "177.90 ± 0.15"}, {"CATEGORY": "ROUND", "SIZE": "603 X 172MMH", "HEIGHT": "172.00 ± 0.20", "COUNTERSINK": "3.30 ± 0.20", "THICKNESS": "1.41 ± 0.05(RCD 0.06) | 1.53 ± 0.05(RCD 0.10)", "LENGTH": "3.30 ± 0.20", "BH": "2.30 ± 0.20", "CH": "2.10 ± 0.20", "FLANGE": "173.00 ± 0.20", "BEADING": "172.25 ± 0.15"}, {"CATEGORY": "ROUND", "SIZE": "603 X 177MMH", "HEIGHT": "177.00 ± 0.20", "COUNTERSINK": "3.30 ± 0.20", "THICKNESS": "1.41 ± 0.05(RCD 0.06) | 1.53 ± 0.05(RCD 0.10)", "LENGTH": "3.30 ± 0.20", "BH": "2.30 ± 0.20", "CH": "2.10 ± 0.20", "FLANGE": "178.00 ± 0.20", "BEADING": "177.25 ± 0.15"}, {"CATEGORY": "ROUND", "SIZE": "603 X 703 HORLICKS", "HEIGHT": "181.30 ± 0.20", "COUNTERSINK": "3.30 ± 0.20", "THICKNESS": "1.41 ± 0.05(RCD 0.06) | 1.53 ± 0.05(RCD 0.10)", "LENGTH": "3.30 ± 0.20", "BH": "2.30 ± 0.20", "CH": "2.10 ± 0.20", "FLANGE": "182.30 ± 0.20", "BEADING": "181.55 ± 0.15"}, {"CATEGORY": "ROUND", "SIZE": "603 X 802", "HEIGHT": "205.00 ± 0.20", "COUNTERSINK": "3.30 ± 0.20", "THICKNESS": "1.53 ± 0.05", "LENGTH": "3.30 ± 0.20", "BH": "2.30 ± 0.20", "CH": "2.10 ± 0.20", "FLANGE": "206.00 ± 0.20", "BEADING": "205.25 ± 0.15"}, {"CATEGORY": "ROUND", "SIZE": "603 X 901 (POE MCP)", "HEIGHT": "231.00 ± 0.20", "COUNTERSINK": "3.30 ± 0.20", "THICKNESS": "1.21 ± 0.05(0.22) | 1.28 ± 0.05(0.25)", "LENGTH": "3.30 ± 0.20", "BH": "2.30 ± 0.20", "CH": "2.10 ± 0.20", "FLANGE": "232.00 ± 0.20", "BEADING": "231.25 ± 0.15"}, {"CATEGORY": "ROUND", "SIZE": "603 X 901 (POE GS)", "HEIGHT": "231.00 ± 0.20", "COUNTERSINK": "3.30 ± 0.20", "THICKNESS": "1.24 ± 0.05(0.22) | 1.31 ± 0.05(0.25)", "LENGTH": "3.30 ± 0.20", "BH": "2.30 ± 0.20", "CH": "2.10 ± 0.20", "FLANGE": "232.00 ± 0.20", "BEADING": "231.25 ± 0.15"}, {"CATEGORY": "ROUND", "SIZE": "603 X 901 (RCD)", "HEIGHT": "231.00 ± 0.20", "COUNTERSINK": "3.30 ± 0.20", "THICKNESS": "1.43 ± 0.05(0.22) | 1.53 ± 0.05(0.25)", "LENGTH": "3.30 ± 0.20", "BH": "2.30 ± 0.20", "CH": "2.10 ± 0.20", "FLANGE": "232.00 ± 0.20", "BEADING": "231.25 ± 0.15"}, {"CATEGORY": "ROUND", "SIZE": "603 X 904", "HEIGHT": "235.00 ± 0.20", "COUNTERSINK": "3.30 ± 0.20", "THICKNESS": "1.43 ± 0.05(0.22) | 1.53 ± 0.05(0.25)", "LENGTH": "3.30 ± 0.20", "BH": "2.30 ± 0.20", "CH": "2.10 ± 0.20", "FLANGE": "236.00 ± 0.20", "BEADING": "235.25 ± 0.15"}, {"CATEGORY": "ROUND", "SIZE": "603 X 910", "HEIGHT": "245.00 ± 0.20", "COUNTERSINK": "3.30 ± 0.20", "THICKNESS": "1.53 ± 0.05", "LENGTH": "3.30 ± 0.20", "BH": "2.30 ± 0.20", "CH": "2.10 ± 0.20", "FLANGE": "245.40 ± 0.20", "BEADING": "-"}, {"CATEGORY": "RECTANGULAR", "SIZE": "236 X 236 X 356MMH UN", "HEIGHT": "356.00 ± 1.00", "COUNTERSINK": "3.55 ± 0.25", "THICKNESS": "2.00 ± 0.10", "LENGTH": "3.35 ± 0.20", "BH": "2.20 ± 0.20", "CH": "2.20 ± 0.20", "FLANGE": "-", "BEADING": "-"}, {"CATEGORY": "RECTANGULAR", "SIZE": "236 X 236 X 383MMH UN", "HEIGHT": "383.00 ± 1.00", "COUNTERSINK": "3.55 ± 0.25", "THICKNESS": "2.00 ± 0.10", "LENGTH": "3.35 ± 0.20", "BH": "2.20 ± 0.20", "CH": "2.2 ± 0.20", "FLANGE": "-", "BEADING": "-"}, {"CATEGORY": "RECTANGULAR", "SIZE": "236 X 236 X 356MMH", "HEIGHT": "356.00 ± 1.00", "COUNTERSINK": "3.70 ± 0.25", "THICKNESS": "1.60 ± 0.10", "LENGTH": "3.20 ± 0.20", "BH": "2.10 ± 0.30", "CH": "2.10 ± 0.30", "FLANGE": "3.00 - 3.60", "BEADING": "-"}, {"CATEGORY": "RECTANGULAR", "SIZE": "236 X 236 X 383MMH", "HEIGHT": "383.00 ± 1.00", "COUNTERSINK": "3.70 ± 0.25", "THICKNESS": "1.60 ± 0.10", "LENGTH": "3.20 ± 0.20", "BH": "2.10 ± 0.30", "CH": "2.10 ± 0.30", "FLANGE": "3.00 - 3.60", "BEADING": "-"}, {"CATEGORY": "PAIL", "SIZE": "363MMH (0.38 B) ( 0.38 E)", "HEIGHT": "363.00 ± 1.00", "COUNTERSINK": "9.50 - 10.50", "THICKNESS": "2.85 - 3.15", "LENGTH": "4.50 - 5.50", "BH": "2.40 - 3.00", "CH": "2.20 - 2.80", "FLANGE": "10.00 - 11.00", "BEADING": "-"}, {"CATEGORY": "PAIL", "SIZE": "363MMH (0.38 B) ( 0.35 E)", "HEIGHT": "363.00 ± 1.00", "COUNTERSINK": "9.50 - 10.50", "THICKNESS": "2.80 - 3.10", "LENGTH": "4.50 - 5.50", "BH": "2.40 - 3.00", "CH": "2.20 - 2.80", "FLANGE": "10.00 - 11.00", "BEADING": "-"}, {"CATEGORY": "PAIL", "SIZE": "363MMH (0.38 B) ( 0.32 E)", "HEIGHT": "363.00 ± 1.00", "COUNTERSINK": "9.50 - 10.50", "THICKNESS": "2.70 - 3.00", "LENGTH": "4.50 - 5.50", "BH": "2.40 - 3.00", "CH": "2.20 - 2.80", "FLANGE": "10.00 - 11.00", "BEADING": "-"}, {"CATEGORY": "PAIL", "SIZE": "363MMH (0.32 B) ( 0.32 E)", "HEIGHT": "363.00 ± 1.00", "COUNTERSINK": "9.50 - 10.50", "THICKNESS": "2.65 - 2.95", "LENGTH": "4.50 - 5.50", "BH": "2.40 - 3.00", "CH": "2.20 - 2.80", "FLANGE": "10.00 - 11.00", "BEADING": "-"}];
+const fields=[["HEIGHT","Height"],["COUNTERSINK","Countersink"],["THICKNESS","Thickness"],["LENGTH","Length"],["BH","Body Hook (BH)"],["CH","Cover Hook (CH)"],["FLANGE","Flange"],["BEADING","Beading"]];
+const STORAGE="qc_spec_pocket_data_v2";
+let data=loadData();
+const category=document.getElementById("category"),size=document.getElementById("size"),result=document.getElementById("result");
+function loadData(){try{const s=localStorage.getItem(STORAGE);if(s){const d=JSON.parse(s);if(Array.isArray(d)&&d.length)return d;}}catch(e){}return original.slice();}
+function saveData(){localStorage.setItem(STORAGE,JSON.stringify(data));}
+function esc(s){return String(s??"-").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));}
+function refreshSizes(){
+ const cat=category.value;
+ const items=data.filter(x=>cat==="ALL"||x.CATEGORY===cat);
+ size.innerHTML='<option value="">Choose size / product...</option>'+items.map(x=>'<option value="'+data.indexOf(x)+'">'+esc(x.SIZE)+'</option>').join("");
+ document.getElementById("sizeHint").textContent=items.length+" available option(s). Choose one to view its spec.";
+ result.innerHTML='<div class="empty"><span>🧁</span><p>Select a size to show its specifications.</p></div>';
+}
+function showSpec(){
+ if(size.value===""){result.innerHTML='<div class="empty"><span>🧁</span><p>Select a size to show its specifications.</p></div>';return;}
+ const x=data[Number(size.value)];if(!x)return;
+ const pailImage=x.CATEGORY==='PAIL'?'<div class="pail-reference"><p class="pail-reference-title">📋 PAIL SPECIFICATION REFERENCE</p><img src="images/ind.png" alt="Pail specification reference chart"></div>':'';result.innerHTML=pailImage+'<div class="result-head"><span class="label" style="margin:0">SPECIFICATION DETAILS</span><span class="tag '+esc(x.CATEGORY)+'">'+esc(x.CATEGORY)+'</span></div><div class="product">'+esc(x.SIZE)+'</div><div class="caption">QC product specification</div><div class="spec-grid">'+fields.map(([k,n])=>'<div class="spec"><label>'+esc(n.toUpperCase())+'</label><b>'+esc(x[k])+'</b></div>').join("")+'</div><button class="copy" id="copyBtn">⧉ Copy all specifications</button>';
+ document.getElementById("copyBtn").onclick=()=>copyItem(x);
+}
+function copyItem(x){const t=["CATEGORY: "+x.CATEGORY,"SIZE: "+x.SIZE,...fields.map(([k,n])=>n.toUpperCase()+": "+x[k])].join("\n");if(navigator.clipboard&&navigator.clipboard.writeText){navigator.clipboard.writeText(t).then(()=>{document.getElementById("copyBtn").textContent="✓ Copied!"}).catch(()=>prompt("Copy specification:",t));}else prompt("Copy specification:",t);}
+category.addEventListener("change",refreshSizes);size.addEventListener("change",showSpec);
+function open(id){document.getElementById(id).classList.add("show");}
+function close(id){document.getElementById(id).classList.remove("show");}
+document.querySelectorAll("[data-close]").forEach(b=>b.onclick=()=>close(b.dataset.close));
+document.querySelectorAll(".overlay").forEach(o=>o.addEventListener("click",e=>{if(e.target===o)close(o.id)}));
+document.getElementById("adminOpen").onclick=()=>{document.getElementById("password").value="";document.getElementById("loginStatus").textContent="";open("loginOverlay");};
+document.getElementById("loginBtn").onclick=()=>{
+ if(document.getElementById("password").value==="8888"){close("loginOverlay");document.getElementById("recordCount").textContent=data.length;document.getElementById("uploadStatus").textContent="";open("adminOverlay");}
+ else document.getElementById("loginStatus").textContent="Incorrect password. Please try again.";
+};
+document.getElementById("password").addEventListener("keydown",e=>{if(e.key==="Enter")document.getElementById("loginBtn").click()});
+function normalizeRows(rows){
+ const required=["CATEGORY","SIZE",...fields.map(x=>x[0])];
+ const out=[];
+ for(const row of rows){
+  const obj={};required.forEach(k=>{let v=row[k];obj[k]=(v===undefined||v===null||String(v).trim()==="")?"-":String(v).trim();});
+  obj.CATEGORY=obj.CATEGORY.toUpperCase();
+  if(["ROUND","RECTANGULAR","PAIL"].includes(obj.CATEGORY)&&obj.SIZE!=="-")out.push(obj);
+ }
+ return out;
+}
+document.getElementById("uploadBtn").onclick=async()=>{
+ const file=document.getElementById("excelFile").files[0],status=document.getElementById("uploadStatus");
+ if(!file){status.textContent="Please select an Excel file first.";return;}
+ if(!window.XLSX){status.textContent="Excel reader could not load. Connect to the internet and reload the app, then try again.";return;}
+ status.textContent="Reading Excel file...";
+ try{
+  const buf=await file.arrayBuffer(),book=XLSX.read(buf,{type:"array"});
+  const sheet=book.Sheets[book.SheetNames[0]];
+  const rows=XLSX.utils.sheet_to_json(sheet,{defval:"",raw:false});
+  const cleaned=normalizeRows(rows);
+  if(!cleaned.length)throw new Error("No valid records found. Check the column headers and CATEGORY values.");
+  data=cleaned;saveData();category.value="ALL";refreshSizes();
+  document.getElementById("recordCount").textContent=data.length;
+  status.textContent="✓ Successfully updated "+data.length+" specification records. Main interface has been refreshed.";
+ }catch(err){status.textContent="Upload failed: "+err.message;}
+};
+document.getElementById("resetBtn").onclick=()=>{
+ if(confirm("Reset to the original specifications from the first Excel file?")){
+  data=original.slice();saveData();category.value="ALL";refreshSizes();document.getElementById("recordCount").textContent=data.length;document.getElementById("uploadStatus").textContent="Original specifications restored.";
+ }
+};
+document.getElementById("exportBtn").onclick=()=>{
+ const blob=new Blob([JSON.stringify(data,null,2)],{type:"application/json"}),url=URL.createObjectURL(blob),a=document.createElement("a");
+ a.href=url;a.download="QC_Spec_Data.json";a.click();URL.revokeObjectURL(url);
+};
+refreshSizes();
+
+function switchPanel(which){
+ const panels={spec:'specPanel',calc:'calcPanel',powder:'powderPanel',formula:'formulaPanel'};
+ const tabs={spec:'tabSpec',calc:'tabCalc',powder:'tabPowder',formula:'tabFormula'};
+ Object.entries(panels).forEach(([key,id])=>{
+  const panel=document.getElementById(id);
+  panel.hidden=key!==which;
+  if(key===which){panel.classList.remove('panel-enter');void panel.offsetWidth;panel.classList.add('panel-enter');}
+ });
+ Object.entries(tabs).forEach(([key,id])=>{
+  const tab=document.getElementById(id);
+  tab.classList.toggle('active',key===which);
+  if(key===which)makeTapSparkles(tab);
+ });
+ window.scrollTo({top:0,behavior:'smooth'});
+}
+function makeTapSparkles(target){
+ if(!target)return;
+ const marks=['✦','♡','✧'];
+ for(let i=0;i<3;i++){
+  const star=document.createElement('span');
+  star.className='tap-spark';
+  star.textContent=marks[i];
+  star.style.left=(22+i*28)+'%';
+  star.style.top='45%';
+  star.style.setProperty('--sx',((i-1)*13)+'px');
+  star.style.setProperty('--sy',(-20-Math.abs(i-1)*8)+'px');
+  target.appendChild(star);
+  setTimeout(()=>star.remove(),700);
+ }
+}
+const calcInputIds=['calcBody','calcEnd','calcBL0','calcBL1','calcBL2','calcBH0','calcBH1','calcBH2','calcCH0','calcCH1','calcCH2'];
+function calcNum(id){const v=parseFloat(document.getElementById(id).value);return Number.isFinite(v)?v:null;}
+function calcFmt(v,d=2){return Number.isFinite(v)?v.toFixed(d):'—';}
+function runCalc(){
+ const body=calcNum('calcBody'),end=calcNum('calcEnd');
+ document.getElementById('calcValueI').textContent=end===null?'—':calcFmt(1.1*end,3);
+ document.getElementById('calcValueO').textContent=(body===null||end===null)?'—':calcFmt(1.1*(2*end+body),3);
+ for(let p=0;p<3;p++){
+  const bl=calcNum('calcBL'+p),bh=calcNum('calcBH'+p),ch=calcNum('calcCH'+p);
+  if(body===null||end===null||bl===null||bh===null||ch===null){['Int','Ov','Pct'].forEach(k=>document.getElementById('calc'+k+p).textContent='—');continue;}
+  const overlap=bh+ch+(1.1*end)-bl,internal=bl-(1.1*(2*end+body));
+  const pct=internal!==0?(overlap/internal)*100:null;
+  document.getElementById('calcInt'+p).textContent=calcFmt(internal);
+  document.getElementById('calcOv'+p).textContent=calcFmt(overlap);
+  document.getElementById('calcPct'+p).textContent=pct===null?'—':calcFmt(pct)+'%';
+ }
+}
+function resetCalc(){calcInputIds.forEach(id=>document.getElementById(id).value='');runCalc();}
+calcInputIds.forEach(id=>document.getElementById(id).addEventListener('input',runCalc));
+runCalc();
+
+
+
+// Powder weight search: live filtering with a friendly empty state.
+const powderSearch=document.getElementById('powderSearch');
+if(powderSearch){
+ powderSearch.addEventListener('input',()=>{
+  const q=powderSearch.value.trim().toLowerCase();
+  const rows=[...document.querySelectorAll('.powder-row')];
+  let shown=0;
+  rows.forEach(row=>{
+   const match=row.dataset.product.toLowerCase().includes(q);
+   row.hidden=!match;
+   if(match)shown++;
+  });
+  document.getElementById('powderCount').textContent=shown+' product size(s) found';
+  document.getElementById('powderEmpty').hidden=shown!==0;
+ });
+}
+
+// Seam Formula: calculate immediately whenever BODY, END or RCD changes.
+// Formulae are retained exactly from the uploaded calculator.
+function runFormulaAuto(){
+ const b=parseFloat(document.getElementById('fBody').value)||0;
+ const e=parseFloat(document.getElementById('fEnd').value)||0;
+ const r=parseFloat(document.getElementById('fRcd').value)||0;
+ const seamNoLining=(2*b+3*e);
+ const seam=1.1*(2*b+3*e);
+ const rcd=1.1*(2*b+3*e+2*r);
+ const intL=(2*e+b)*1.1;
+ const ov=1.1*e;
+ document.getElementById('fSeam').textContent=seam.toFixed(3);
+ document.getElementById('fRcdResult').textContent=rcd.toFixed(3);
+ document.getElementById('fNoLining').textContent=seamNoLining.toFixed(3);
+ document.getElementById('fIntLength').textContent=intL.toFixed(3);
+ document.getElementById('fOverlap').textContent=ov.toFixed(3);
+}
+['fBody','fEnd','fRcd'].forEach(id=>{
+ const field=document.getElementById(id);
+ field.addEventListener('input',runFormulaAuto);
+ field.addEventListener('change',runFormulaAuto);
+});
+document.getElementById('formulaReset').addEventListener('click',()=>{
+ ['fBody','fEnd','fRcd'].forEach(id=>document.getElementById(id).value='');
+ runFormulaAuto();
+});
+runFormulaAuto();
+
+// Give the specification result card a gentle entrance when a size is selected.
+const specResult=document.getElementById('result');
+if(specResult){
+ const specObserver=new MutationObserver(()=>{
+  specResult.classList.remove('spec-pop');void specResult.offsetWidth;specResult.classList.add('spec-pop');
+ });
+ specObserver.observe(specResult,{childList:true,subtree:true});
+}
+
+</script>
+</body></html>
